@@ -1,0 +1,26 @@
+Kokoro TTS setup (ONNX)
+
+This project includes a working Kokoro text-to-speech setup using the `kokoro-onnx` package and local model assets.
+
+What’s included
+- `kokoro-onnx` installed via `uv` into `.venv`
+- Model assets in `assets/kokoro/`:
+  - `kokoro-v1.0.onnx` (CPU model)
+  - `voices-v1.0.bin` (voice embeddings)
+- `kokoro_tts.py` helper script to list voices and generate WAVs
+
+Quick start
+- List available voices: `uv run python kokoro_tts.py --list-voices`
+- Generate audio: `uv run python kokoro_tts.py -t "Hello from Kokoro" -v af_bella -o kokoro_out.wav`
+
+Script options
+- `--text, -t`: Input text to speak
+- `--voice, -v`: Voice name (see `--list-voices`)
+- `--speed, -s`: Speech speed 0.5–2.0 (default 1.0)
+- `--out, -o`: Output WAV path (default `kokoro_out.wav`)
+- `--model`: Path to ONNX model (default `assets/kokoro/kokoro-v1.0.onnx`)
+- `--voices`: Path to voices bin (default `assets/kokoro/voices-v1.0.bin`)
+
+Notes
+- The default model runs on CPU. For GPU variants, see releases at https://github.com/thewh1teagle/kokoro-onnx/releases and update `--model` accordingly.
+- Audio is written at 24 kHz (`kokoro_out.wav`).
