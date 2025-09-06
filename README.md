@@ -43,7 +43,8 @@ Voice Assistant (LangGraph + Ollama + Whisper + Kokoro)
   - Listens with VAD (voice activity detection)
   - Transcribes locally (Whisper tiny.en via faster-whisper; first run downloads the model to `assets/whisper-cache`)
   - Sends text to Ollama (gemma3:270m) through a minimal LangGraph agent
-  - Speaks response in realtime via Kokoro streaming TTS
+  - Streams LLM tokens and starts speaking mid‑generation (no need to wait)
+  - Type `i` then Enter during playback to interrupt (barge‑in)
 - Useful flags:
   - `--in-device` / `--out-device`: select mic/speaker devices
   - `--blocksize` / `--latency`: tune playback
