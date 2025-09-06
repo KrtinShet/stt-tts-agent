@@ -24,3 +24,10 @@ Script options
 Notes
 - The default model runs on CPU. For GPU variants, see releases at https://github.com/thewh1teagle/kokoro-onnx/releases and update `--model` accordingly.
 - Audio is written at 24 kHz (`kokoro_out.wav`).
+
+Realtime playback
+- Play as it streams: `uv run python kokoro_realtime.py -t "This plays in realtime" -v af_bella`
+- Optional flags:
+  - `--blocksize`: e.g. `512`, `1024` (lower reduces latency; higher reduces underruns)
+  - `--latency`: `low`, `high`, or seconds (e.g., `0.1`)
+  - `--device`: output device name or index (use `python -c "import sounddevice as sd; print(sd.query_devices())"` to list)
