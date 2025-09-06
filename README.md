@@ -31,3 +31,20 @@ Realtime playback
   - `--blocksize`: e.g. `512`, `1024` (lower reduces latency; higher reduces underruns)
   - `--latency`: `low`, `high`, or seconds (e.g., `0.1`)
   - `--device`: output device name or index (use `python -c "import sounddevice as sd; print(sd.query_devices())"` to list)
+
+Voice Assistant (LangGraph + Ollama + Whisper + Kokoro)
+- Requirements:
+  - Ollama running locally: `ollama serve`
+  - Pull the model: `ollama pull gemma3:270m`
+  - Microphone and speakers configured
+- Run the assistant:
+  - `uv run python assistant_realtime.py --ollama-model gemma3:270m --voice af_bella`
+- Behavior:
+  - Listens with VAD (voice activity detection)
+  - Transcribes locally (Whisper tiny.en via faster-whisper; first run downloads the model to `assets/whisper-cache`)
+  - Sends text to Ollama (gemma3:270m) through a minimal LangGraph agent
+  - Speaks response in realtime via Kokoro streaming TTS
+- Useful flags:
+  - `--in-device` / `--out-device`: select mic/speaker devices
+  - `--blocksize` / `--latency`: tune playback
+  - `--no-vad`: use a simple push-to-talk flow

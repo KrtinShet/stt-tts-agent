@@ -10,4 +10,9 @@ dependencies = [
     "torchvision>=0.23.0",
     "kokoro-onnx>=0.3.3",
     "sounddevice>=0.4.6",
+    "langgraph>=0.2.20",
+    "langchain-core>=0.2.29",
+    "langchain-ollama>=0.1.1",
+    "webrtcvad>=2.0.10",
+    "faster-whisper>=1.0.3",
 ]
