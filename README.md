@@ -49,3 +49,17 @@ Voice Assistant (LangGraph + Ollama + Whisper + Kokoro)
   - `--in-device` / `--out-device`: select mic/speaker devices
   - `--blocksize` / `--latency`: tune playback
   - `--no-vad`: use a simple push-to-talk flow
+
+Enhanced Voice Assistant (Streaming + Auto Barge‑In + Persona)
+- New file: `assistant_voice_agent.py`
+- Start Ollama and pull: `ollama serve` then `ollama pull gemma3:270m`
+- Run:
+  - `uv run python assistant_voice_agent.py --ollama-model gemma3:270m --voice af_bella`
+  - Optional persona: `--system "You are a witty, concise voice assistant."`
+  - Devices: `--in-device "MacBook Pro Microphone" --out-device "MacBook Pro Speakers"`
+  - Tuning: `--blocksize 512 --latency low`
+  - Barge‑in sensitivity: `--barge-min-amp 0.03 --barge-trigger-ms 250`
+- Features:
+  - Streams LLM tokens and begins speaking mid‑generation
+  - Automatic barge‑in: starts recording mic during playback and interrupts speech when you start talking
+  - System persona sets tone/style for responses
