@@ -209,6 +209,10 @@ class TTSManager:
                 time.sleep(0.02)
 
     def _synth_loop(self):
+        # Create a new event loop for this thread
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+
         while not self.shutdown:
             try:
                 gen, text = self.text_queue.get(timeout=0.1)
@@ -231,10 +235,12 @@ class TTSManager:
                     self.audio_buf.put(gen, audio)
 
             try:
-                asyncio.run(run_piece())
+                loop.run_until_complete(run_piece())
             except Exception:
                 # On any error, try to mark as done to avoid hanging
                 self.audio_buf.mark_done(gen)
+
+        loop.close()
 
 
 def record_until_silence(sample_rate=16000,

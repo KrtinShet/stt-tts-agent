@@ -236,7 +236,8 @@ def main():
 
             # LLM via LangGraph
             user_state = AssistantState(messages=state.messages + [{"role": "user", "content": text}])
-            state = graph.invoke(user_state)
+            result = graph.invoke(user_state)
+            state = AssistantState(**result)
             reply = next((m["content"] for m in state.messages[::-1] if m["role"] == "assistant"), "")
             print(f"Assistant: {reply}")
 
